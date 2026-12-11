@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fffdf9; --bg-soft:#f7efe6; --ink:#2a1a1e; --muted:#6b5a5e;
+    --bg:#fffdf9; --bg-soft:#fff1e0; --ink:#2a1a1e; --muted:#6b5a5e;
     --brand:#7a2e3b; --brand-dark:#5e212c; --gold:#c9993e; --line:#eadfd3;
     --radius:16px; --max:1040px;
   }
@@ -33,14 +33,14 @@
   .nav ul a:hover{color:var(--ink)}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:12px;font-size:16px}
   .btn:hover{background:var(--brand-dark)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #fff}
   .btn.ghost:hover{border-color:var(--ink)}
-  .hero{background:radial-gradient(1200px 500px at 80% -10%,#f3e2d4 0%,transparent 60%),var(--bg);padding:80px 0 72px}
-  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:#f4e6e2;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+  .hero{background:linear-gradient(135deg,#ffe3bf 0%,#ffc48f 100%);padding:80px 0 72px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:rgba(255,255,255,.75);padding:6px 12px;border-radius:999px;margin-bottom:20px}
   h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
   h1{font-size:clamp(36px,6vw,58px);max-width:15ch}
   h1 em{font-style:normal;color:var(--brand)}
-  .lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:56ch;margin:20px 0 32px}
+  .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink);max-width:56ch;margin:20px 0 32px}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   section{padding:72px 0}
   section.soft{background:var(--bg-soft)}
@@ -48,7 +48,7 @@
   .sub{color:var(--muted);max-width:60ch;margin-bottom:36px}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .card .ico{width:44px;height:44px;border-radius:12px;background:#f4e6e2;color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
+  .card .ico{width:44px;height:44px;border-radius:12px;background:#fde3d3;color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
   .card h3{font-size:21px;margin-bottom:8px}
   .card p{color:var(--muted);font-size:16px}
   .join{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
@@ -73,7 +73,7 @@
   .voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
   .voice strong{display:block;font-family:Fraunces,Georgia,serif;font-size:22px}
   .voice span{color:var(--muted);font-size:14px}
-  .voice.hot{border-color:var(--brand);background:#fbf1ef}
+  .voice.hot{border-color:var(--brand);background:#fff1e0}
   .voice.hot span{color:var(--brand);font-weight:600}
   .concert{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
   .date{background:var(--brand);color:#fff;border-radius:14px;padding:18px 22px;text-align:center;min-width:120px}
