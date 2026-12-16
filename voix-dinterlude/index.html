@@ -93,6 +93,24 @@
     .hero{padding:56px 0 48px}
     section{padding:56px 0}
   }
+
+  /* Rubriques en couleur (demande de Mireille du 16/12) */
+  :root{--c-peche:#ffd2b8;--c-miel:#ffe199;--c-rose:#f8cdd6;--c-sauge:#d3e6cf;--muted:#55424a}
+  section:not(.soft):not(.hero){background:#fde9e6}
+  .card,.voice,.concert,.tag{border-color:transparent}
+  .cards .card:nth-child(1),.contact .card:nth-child(1),.tarifs .card:nth-child(1){background:var(--c-peche)}
+  .cards .card:nth-child(2),.tarifs .card:nth-child(2){background:var(--c-miel)}
+  .cards .card:nth-child(3),.contact .card:nth-child(2){background:var(--c-rose)}
+  .card .ico{background:rgba(255,255,255,.65)}
+  .concert{background:var(--c-miel)}
+  .tag:nth-child(4n+1){background:var(--c-miel)}
+  .tag:nth-child(4n+2){background:var(--c-rose)}
+  .tag:nth-child(4n+3){background:var(--c-sauge)}
+  .tag:nth-child(4n+4){background:var(--c-peche)}
+  .voice.hot{background:var(--brand);color:#fff;border-color:transparent}
+  .voice.hot span{color:#ffe199}
+  .voice:nth-child(3){background:var(--c-miel)}
+  .voice:nth-child(4){background:var(--c-sauge)}
 </style>
 </head>
 <body>
