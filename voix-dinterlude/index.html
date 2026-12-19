@@ -132,7 +132,12 @@
   .track:nth-child(4n+4){background:var(--c-peche)}
   .track h3{font-size:20px}
   .track p{color:var(--muted);font-size:15px;margin-bottom:12px}
-  .track audio{display:block;width:100%;height:42px}
+  .track audio{display:none}
+  .player{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.7);border-radius:999px;padding:6px 14px 6px 6px}
+  .player button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .player .bar{flex:1;height:6px;background:rgba(0,0,0,.12);border-radius:3px;overflow:hidden;cursor:pointer}
+  .player .bar i{display:block;height:100%;width:0;background:var(--brand)}
+  .player time{font-size:13px;color:var(--muted);min-width:34px;text-align:right}
   .press{margin-top:28px;border-left:5px solid var(--brand);padding:4px 0 4px 20px}
   .press p{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.35}
   .press small{color:var(--muted);font-size:15px}
@@ -224,12 +229,12 @@
         </div>
         <div>
           <div class="tracks">
-          <div class="track"><h3>Credo</h3><p>Vivaldi, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="credo.mp3" aria-label="Credo, extrait"></audio></div>
-          <div class="track"><h3>Domine Fili</h3><p>Vivaldi, extrait du Gloria</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="domine-fili.mp3" aria-label="Domine Fili, extrait"></audio></div>
-          <div class="track"><h3>Marche</h3><p>Concert du 6 juin 2026, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="marche.mp3" aria-label="Marche, extrait"></audio></div>
-          <div class="track"><h3>Polka</h3><p>Concert du 6 juin 2026, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="polka.mp3" aria-label="Polka, extrait"></audio></div>
-          <div class="track"><h3>Le Beau Danube bleu</h3><p>Johann Strauss, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="danube-bleu.mp3" aria-label="Le Beau Danube bleu, extrait"></audio></div>
-          <div class="track"><h3>Rêve de valse</h3><p>Opérette, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="reve-de-valse.mp3" aria-label="Rêve de valse, extrait"></audio></div>
+          <div class="track"><h3>Credo</h3><p>Vivaldi, extrait</p><audio preload="none" src="credo.mp3" aria-label="Credo, extrait"></audio></div>
+          <div class="track"><h3>Domine Fili</h3><p>Vivaldi, extrait du Gloria</p><audio preload="none" src="domine-fili.mp3" aria-label="Domine Fili, extrait"></audio></div>
+          <div class="track"><h3>Marche de Radetzky</h3><p>Johann Strauss père, concert du 6 juin 2026, extrait</p><audio preload="none" data-rate="1.25" src="marche.mp3" aria-label="Marche de Radetzky, extrait"></audio></div>
+          <div class="track"><h3>Polka</h3><p>Concert du 6 juin 2026, extrait</p><audio preload="none" src="polka.mp3" aria-label="Polka, extrait"></audio></div>
+          <div class="track"><h3>Le Beau Danube bleu</h3><p>Johann Strauss, extrait</p><audio preload="none" src="danube-bleu.mp3" aria-label="Le Beau Danube bleu, extrait"></audio></div>
+          <div class="track"><h3>Rêve de valse</h3><p>Opérette, extrait</p><audio preload="none" src="reve-de-valse.mp3" aria-label="Rêve de valse, extrait"></audio></div>
           </div>
           <div class="press">
             <p>«&nbsp;ténor confirmé et talentueux&nbsp;»</p>
@@ -366,6 +371,24 @@
   </div>
 </footer>
 
-<script>document.addEventListener("contextmenu",function(e){if(e.target.closest("audio,video"))e.preventDefault()});</script>
+<script>
+document.addEventListener("contextmenu",function(e){if(e.target.closest("audio,video,.player"))e.preventDefault()});
+document.querySelectorAll(".track audio").forEach(function(a){
+  var rate=parseFloat(a.dataset.rate||"1");
+  var p=document.createElement("div");p.className="player";
+  p.innerHTML='<button type="button" aria-label="Écouter"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><div class="bar"><i></i></div><time>0:00</time>';
+  a.after(p);
+  var b=p.querySelector("button"),bar=p.querySelector(".bar"),fill=bar.querySelector("i"),t=p.querySelector("time");
+  var play='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>',pause='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>';
+  function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+  b.onclick=function(){
+    document.querySelectorAll(".track audio").forEach(function(o){if(o!==a&&!o.paused)o.pause()});
+    if(a.paused){a.playbackRate=rate;a.play()}else a.pause()};
+  a.addEventListener("play",function(){a.playbackRate=rate;b.innerHTML=pause;b.setAttribute("aria-label","Pause")});
+  a.addEventListener("pause",function(){b.innerHTML=play;b.setAttribute("aria-label","Écouter")});
+  a.addEventListener("timeupdate",function(){if(a.duration){fill.style.width=(100*a.currentTime/a.duration)+"%"}t.textContent=fmt(a.currentTime)});
+  bar.onclick=function(e){if(a.duration){var r=bar.getBoundingClientRect();a.currentTime=a.duration*(e.clientX-r.left)/r.width}};
+});
+</script>
 </body>
 </html>
