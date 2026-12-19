@@ -218,18 +218,18 @@
       <p class="sub">Mettez le son : c'est la meilleure façon de nous connaître. Des extraits d'une minute environ, enregistrés en concert en 2026, et le solo de notre chef en entier.</p>
       <div class="listen">
         <div class="solo">
-          <video controls preload="none" playsinline poster="solo-tenor.jpg" src="solo-tenor.mp4" aria-label="Solo de ténor en concert"></video>
+          <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" preload="none" playsinline poster="solo-tenor.jpg" src="solo-tenor.mp4" aria-label="Solo de ténor en concert"></video>
           <h3>La voix de ténor</h3>
           <p>Christophe Belliveau, notre chef de chœur, chante la romance de Nemorino, extraite de L'Elisir d'amore de Gaetano Donizetti. Morceau complet.</p>
         </div>
         <div>
           <div class="tracks">
-          <div class="track"><h3>Credo</h3><p>Vivaldi, extrait</p><audio controls preload="none" src="credo.mp3" aria-label="Credo, extrait"></audio></div>
-          <div class="track"><h3>Domine Fili</h3><p>Vivaldi, extrait du Gloria</p><audio controls preload="none" src="domine-fili.mp3" aria-label="Domine Fili, extrait"></audio></div>
-          <div class="track"><h3>Marche</h3><p>Concert du 6 juin 2026, extrait</p><audio controls preload="none" src="marche.mp3" aria-label="Marche, extrait"></audio></div>
-          <div class="track"><h3>Polka</h3><p>Concert du 6 juin 2026, extrait</p><audio controls preload="none" src="polka.mp3" aria-label="Polka, extrait"></audio></div>
-          <div class="track"><h3>Le Beau Danube bleu</h3><p>Johann Strauss, extrait</p><audio controls preload="none" src="danube-bleu.mp3" aria-label="Le Beau Danube bleu, extrait"></audio></div>
-          <div class="track"><h3>Rêve de valse</h3><p>Opérette, extrait</p><audio controls preload="none" src="reve-de-valse.mp3" aria-label="Rêve de valse, extrait"></audio></div>
+          <div class="track"><h3>Credo</h3><p>Vivaldi, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="credo.mp3" aria-label="Credo, extrait"></audio></div>
+          <div class="track"><h3>Domine Fili</h3><p>Vivaldi, extrait du Gloria</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="domine-fili.mp3" aria-label="Domine Fili, extrait"></audio></div>
+          <div class="track"><h3>Marche</h3><p>Concert du 6 juin 2026, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="marche.mp3" aria-label="Marche, extrait"></audio></div>
+          <div class="track"><h3>Polka</h3><p>Concert du 6 juin 2026, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="polka.mp3" aria-label="Polka, extrait"></audio></div>
+          <div class="track"><h3>Le Beau Danube bleu</h3><p>Johann Strauss, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="danube-bleu.mp3" aria-label="Le Beau Danube bleu, extrait"></audio></div>
+          <div class="track"><h3>Rêve de valse</h3><p>Opérette, extrait</p><audio controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="reve-de-valse.mp3" aria-label="Rêve de valse, extrait"></audio></div>
           </div>
           <div class="press">
             <p>«&nbsp;ténor confirmé et talentueux&nbsp;»</p>
@@ -366,5 +366,6 @@
   </div>
 </footer>
 
+<script>document.addEventListener("contextmenu",function(e){if(e.target.closest("audio,video"))e.preventDefault()});</script>
 </body>
 </html>
