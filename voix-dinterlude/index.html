@@ -155,11 +155,18 @@
   .chef h3{font-size:26px;margin-bottom:12px}
   .chef p{margin-bottom:12px}
   footer a{color:inherit}
+  .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+  .posters figure{background:#fff;border-radius:var(--radius);padding:12px}
+  .posters img{display:block;width:100%;height:auto;border-radius:8px}
+  .posters a{display:block}
+  .posters figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.4}
+  .posters figcaption b{display:block;color:var(--ink);font-size:15px}
   @media (max-width:820px){
     .nav{height:84px}
     .logo{font-size:19px}
     .logo img{height:66px}
     .chef{grid-template-columns:1fr;padding:20px}
+    .posters{grid-template-columns:repeat(2,1fr);gap:12px}
     .chef img{max-width:240px}
     .listen,.tracks,.gallery{grid-template-columns:1fr}
     .solo video{max-height:70vh}
@@ -287,6 +294,14 @@
         </div>
       </div>
       <p class="sub" style="margin:24px 0 0">Vous pouvez aussi nous rencontrer au forum des associations, chaque année début septembre.</p>
+      <h3 style="font-size:24px;margin:48px 0 6px">Nos concerts passés</h3>
+      <p class="sub" style="margin-bottom:20px">Du sacré à l'opérette : un aperçu de ce que nous chantons, affiche par affiche.</p>
+      <div class="posters">
+        <figure><a href="affiche-2026-vivaldi-strauss.jpg" target="_blank" rel="noopener"><img loading="lazy" src="affiche-2026-vivaldi-strauss.jpg" width="910" height="1287" alt="Affiche du concert De Vivaldi aux valses de Strauss, mai et juin 2026"></a><figcaption><b>De Vivaldi aux valses de Strauss</b>Mai et juin 2026, Langon, La Brède et Cestas</figcaption></figure>
+        <figure><a href="affiche-2026-gradignan.jpg" target="_blank" rel="noopener"><img loading="lazy" src="affiche-2026-gradignan.jpg" width="449" height="640" alt="Affiche du concert De Vivaldi aux valses de Strauss à Gradignan, 18 septembre 2026"></a><figcaption><b>De Vivaldi aux valses de Strauss</b>18 septembre 2026, Gradignan</figcaption></figure>
+        <figure><a href="affiche-2024-offenbach.jpg" target="_blank" rel="noopener"><img loading="lazy" src="affiche-2024-offenbach.jpg" width="453" height="560" alt="Affiche du concert Off, Off, Offenbach pour les 40 ans de la chorale, 31 mai 2024"></a><figcaption><b>Off, Off, Offenbach</b>31 mai 2024, La Brède : les 40 ans de la chorale</figcaption></figure>
+        <figure><a href="affiche-2023-printemps.jpg" target="_blank" rel="noopener"><img loading="lazy" src="affiche-2023-printemps.jpg" width="290" height="416" alt="Affiche du Concert du Printemps, 13 mai 2023"></a><figcaption><b>Concert du Printemps</b>13 mai 2023, La Brède : classiques, traditionnels, opéras, comédies musicales</figcaption></figure>
+      </div>
     </div>
   </section>
 
