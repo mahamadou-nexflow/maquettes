@@ -143,7 +143,24 @@
   .press small{color:var(--muted);font-size:15px}
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius)}
+  /* Version du 20/12 : en-tete plus grand, chef de choeur */
+  .nav{height:100px}
+  .logo{font-size:24px;gap:14px}
+  .logo img{height:84px}
+  h1{max-width:none}
+  h1 em{display:block}
+  h1,h2,h3,h1 em{text-wrap:balance}
+  .chef{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;margin-top:48px;background:#fff;border-radius:var(--radius);padding:28px}
+  .chef img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+  .chef h3{font-size:26px;margin-bottom:12px}
+  .chef p{margin-bottom:12px}
+  footer a{color:inherit}
   @media (max-width:820px){
+    .nav{height:84px}
+    .logo{font-size:19px}
+    .logo img{height:66px}
+    .chef{grid-template-columns:1fr;padding:20px}
+    .chef img{max-width:240px}
     .listen,.tracks,.gallery{grid-template-columns:1fr}
     .solo video{max-height:70vh}
     .hero{padding:16px 0 48px}
@@ -213,6 +230,15 @@
         <span class="tag">Opéras</span>
         <span class="tag">Chants du monde</span>
         <span class="tag">Comédies musicales</span>
+      </div>
+      <div class="chef">
+        <img src="solo-tenor.jpg" width="464" height="832" alt="Christophe Belliveau, chef de chœur des Voix d'Interlude, en concert">
+        <div>
+          <h3>Notre chef de chœur, Christophe Belliveau</h3>
+          <p>Formé à l'art dramatique puis au chant au Conservatoire National de Région de Bordeaux, parallèlement à des études de musicologie, <strong>Christophe Belliveau</strong> a mené une riche carrière de ténor, interprétant de nombreux rôles à l'opéra, en oratorio et en opérette (Almaviva, Tamino, Sou-Chong, Piquillo…).</p>
+          <p>Après plus de 30 ans de scène et plus de 1&nbsp;400 représentations, il se consacre à la transmission à travers l'enseignement du chant et la direction de chœur. Sa sensibilité musicale et son expérience nourrissent une approche exigeante et expressive du répertoire.</p>
+          <p>Il dirige aujourd'hui <em>Les Voix d'Interlude de La Brède</em>, succédant à Muriel Salé, et y enseigne également le chant.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -366,7 +392,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Les Voix d'Interlude de La Brède</span>
+    <span>© 2026 Les Voix d'Interlude de La Brède · <a href="mentions-legales.html">Mentions légales et crédits</a></span>
     <span>Site réalisé par Mahamadou Samassa, NexFlow · <a href="mailto:mahamadou@nexflow-labs.com" style="color:inherit;text-decoration:underline">mahamadou@nexflow-labs.com</a></span>
   </div>
 </footer>
