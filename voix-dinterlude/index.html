@@ -173,6 +173,20 @@
     .hero{padding:16px 0 48px}
     .hero .photo{margin-bottom:28px}
   }
+  /* Version du 21/12 : banniere agrandie, menu sur sa propre ligne (seul le menu reste visible en defilant) */
+  @media (min-width:821px){
+    html{scroll-padding-top:72px}
+    header{top:-136px}
+    .nav{height:auto;flex-direction:column;justify-content:flex-start;gap:0}
+    .logo{height:136px;font-size:42px;gap:24px}
+    .logo img{height:116px}
+    .nav ul{height:56px;align-items:center;justify-content:center;gap:36px;font-size:20px;font-weight:600;white-space:nowrap}
+  }
+  @media (max-width:820px){
+    .nav{height:100px}
+    .logo{font-size:23px;line-height:1.2}
+    .logo img{height:80px}
+  }
 </style>
 </head>
 <body>
